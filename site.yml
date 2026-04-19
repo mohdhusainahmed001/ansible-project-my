@@ -1,0 +1,23 @@
+# ---
+
+# - name: configure Apache server
+#   hosts: localhost
+#   connection: local
+#   become : true
+
+#   roles:
+#     - apache
+
+
+
+# ---
+# - name: configure Apache server
+#   hosts: localhost
+#   connection: local
+#   become: true
+
+#   tasks:
+#     - name: Force Stop Apache
+#       service:
+#         name: apache2
+#         state: stopped    

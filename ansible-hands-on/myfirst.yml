@@ -1,0 +1,9 @@
+---
+- name: Run tasks on local machine
+  hosts: localhost
+  connection: local
+  tasks:
+    - name: Hello World
+      ansible.builtin.debug:
+        msg: "Running on localhost"
+

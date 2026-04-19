@@ -1,0 +1,35 @@
+---
+# First need to system update 
+
+- name : Update my Ubuntu machine 
+  hosts: localhost
+  connection : local
+  become : yes 
+
+  tasks:
+  - name : Update cache (Sudo apt Update)
+    apt: 
+       update_cache: yes
+
+ ### Install Apache2 
+
+  - name : Install Apache
+    apt: 
+      name : apache2 
+      state : present
+       
+
+### Ensure Apache2 is started & Enabled
+
+  - name : to check apache2 is started and enabled 
+    service :
+      name : apache2 
+      state : started 
+      enabled: yes 
+      
+# If you want to see a message in the console, do it like this
+  - name : show success message 
+    debug : 
+      msg  : "Successfully Install Apache2"      
+     
+       

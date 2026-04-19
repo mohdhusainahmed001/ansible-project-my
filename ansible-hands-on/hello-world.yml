@@ -1,0 +1,13 @@
+---
+
+- name : My first local play
+  hosts : localhost
+  connection: local 
+  tasks:
+    - name: Ping my local Machine
+      ansible.builtin.ping:
+      
+
+    - name: Print a DevOps message
+      ansible.builtin.debug:
+        msg: "Hello world! I am running this on localhost without SSH."  

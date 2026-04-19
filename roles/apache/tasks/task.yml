@@ -1,0 +1,33 @@
+---
+- name: Update apt cache
+  apt:
+   update_cache: yes
+
+- name: Install Apache2
+  apt:
+    name: apache2
+    state: stopped
+
+- name: Copy custom index page
+  template:
+    src: index.html.j2
+    dest: /var/www/html/index.html
+
+- name: Ensure Apache is running
+  service:
+    name: apache2
+    state: stopped
+    enabled: no
+  notify: Stopped Apache      #Restart
+
+# ---
+# - name: configure Apache server
+#   hosts: localhost
+#   connection: local
+#   become: true
+
+#   tasks:
+#     - name: Force Stop Apache
+#       service:
+#         name: apache2
+#         state: stopped    

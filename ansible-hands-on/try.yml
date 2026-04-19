@@ -1,0 +1,13 @@
+---
+
+- name: my local play book
+  hosts: localhost
+  connection: local
+  tasks:
+    - name: print my local machine
+      ansible.builtin.debug:
+        msg: "Hiii how ru"
+
+
+
+          
